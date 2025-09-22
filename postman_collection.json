@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "Besoksregistrering API",
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "description": "Enkel Postman-samling för Besöks-API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Registrera besök",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/visitors?code={{functionKey}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "visitors"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{functionKey}}"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Test Testsson\", \"email\": \"test@example.com\", \"company\": \"Företag AB\", \"hostEmail\": \"vard@example.com\", \"purpose\": \"Möte\"}"
+        }
+      }
+    },
+    {
+      "name": "Lista aktiva besök",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/visits?active=true&code={{functionKey}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "visits"
+          ],
+          "query": [
+            {
+              "key": "active",
+              "value": "true"
+            },
+            {
+              "key": "code",
+              "value": "{{functionKey}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Checka ut",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/visits/{{visitId}}/checkout?code={{functionKey}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "visits",
+            "{{visitId}}",
+            "checkout"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{functionKey}}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://func-besok-dev.azurewebsites.net"
+    },
+    {
+      "key": "functionKey",
+      "value": "<Fyll i din nyckel>"
+    }
+  ]
+}

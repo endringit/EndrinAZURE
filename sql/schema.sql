@@ -1,0 +1,18 @@
+-- Databasschema för besöksregistreringssystem
+CREATE TABLE IF NOT EXISTS Visitors (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(200) NOT NULL,
+    Email NVARCHAR(320) NOT NULL UNIQUE,
+    Company NVARCHAR(200) NULL
+);
+
+CREATE TABLE IF NOT EXISTS Visits (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    VisitorId INT NOT NULL FOREIGN KEY REFERENCES Visitors(Id),
+    HostEmail NVARCHAR(320) NOT NULL,
+    Purpose NVARCHAR(500) NULL,
+    CheckInUtc DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    CheckOutUtc DATETIME2 NULL
+);
+
+CREATE INDEX IX_Visits_Active ON Visits(CheckOutUtc) WHERE CheckOutUtc IS NULL;
